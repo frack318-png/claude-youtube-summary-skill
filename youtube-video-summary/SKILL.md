@@ -109,4 +109,5 @@ For investing, medical or legal videos, report what the video says without addin
 | Members-only, age-restricted, or private video shared with the user | Needs `--cookies-from-browser <browser>` on `fetch.py`/`probe.py`. Explain which video and why login is needed, and run it only after the user agrees. On macOS a keychain prompt appears that the user must approve. Never save cookies to a file. |
 | Paid movies, purchases and rentals | DRM-protected; cannot be downloaded. Tell the user. |
 | `n challenge solving failed` or `No supported JavaScript runtime` | Make sure yt-dlp was installed as `yt-dlp[default]` and that Node, Deno or Bun is installed (`check_deps.py` shows both). |
+| `--section` fails with `ffmpeg exited with code 196` / `Operation timed out` | Section downloads go through ffmpeg, which ignores the system proxy. `fetch.py` now passes the system proxy on automatically; if the network needs a proxy that is not set system-wide, download the whole video instead. |
 | Premiere or live stream not started yet | The content does not exist yet; ask for the link again after it airs. |

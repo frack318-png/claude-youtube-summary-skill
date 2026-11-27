@@ -14,8 +14,20 @@ import argparse
 import glob
 import os
 import sys
+import urllib.request
 
 from common import run, ytdlp_cmd
+
+
+def system_proxy():
+    """The proxy the OS or environment is set to use, if any.
+
+    yt-dlp itself picks this up, but --download-sections hands the download to
+    ffmpeg, which does not read the macOS/Windows system proxy. Behind a proxy
+    ffmpeg then times out ("ffmpeg exited with code 196"), so we pass it on.
+    """
+    p = urllib.request.getproxies()
+    return p.get("https") or p.get("http")
 
 
 def main():
@@ -41,10 +53,14 @@ def main():
     elif a.kind == "audio":
         cmd += ["-f", "ba[ext=m4a]/ba", "-o", os.path.join(a.workdir, "audio.%(ext)s")]
     else:
-        cmd += ["-f", "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720]",
+        # Prefer H.264: YouTube often serves AV1 in mp4, which older ffmpeg builds cannot decode.
+        cmd += ["-f", "bv*[height<=720][vcodec^=avc1]+ba[ext=m4a]/bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720]",
                 "--merge-output-format", "mp4", "-o", os.path.join(a.workdir, "video.%(ext)s")]
         if a.section:
-            cmd += ["--download-sections", f"*{a.section}"]
+            cmd += ["--download-sections", f"*{a.section.lstrip('*')}"]
+            proxy = system_proxy()
+            if proxy:
+                cmd += ["--proxy", proxy]
     r = run(cmd + [a.url])
     if r.returncode != 0:
         print("FETCH_FAILED")
