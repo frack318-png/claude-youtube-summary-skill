@@ -125,4 +125,4 @@ This skill is for summarizing videos for your own use. Follow YouTube's Terms of
 
 ## License
 
-[MIT](LICENSE). Made by the team behind [ToDoForce](https://todoforce.web.app).
+[MIT](LICENSE). Made by the team behind [ToDoForce](https://todoforce.org).

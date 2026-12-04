@@ -112,4 +112,4 @@ Claude 会先查字幕状况、问你两题，再把总结回在对话里。下�
 
 ## 授权
 
-[MIT](LICENSE)。由 [ToDoForce](https://todoforce.web.app) 团队制作。
+[MIT](LICENSE)。由 [ToDoForce](https://todoforce.org) 团队制作。
